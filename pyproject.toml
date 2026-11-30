@@ -1,0 +1,62 @@
+[project]
+name = "sdn-tp"
+version = "0.1.0"
+description = "Learning switch POX (TP 2 DevOps & agents IA)"
+readme = "README.md"
+authors = [
+    { name = "Guilain Leduc", email = "guilain.leduc@uni.lu" }
+]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "pox",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+pox = { git = "https://github.com/inpprenable/pox", branch = "tp-devops" }
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.108",
+]
+test = [
+    "pytest>=9.2.0",
+    "pytest-docker>=3.2.6",
+    "pytest-mock>=3.17.0",
+]
+
+[tool.uv]
+default-groups = ["dev", "test"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN", "D"]
+ignore = ["D100", "D104"]   # docstrings de module et de paquet
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]           # pas de docstrings imposées dans les tests
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers"]
+markers = [
+    "unit: tests sans Mininet (mocks)",
+    "integration: tests avec POX et Mininet dans Docker",
+]
+
+[tool.ty.analysis]
+# POX n'est pas typé et crée ses constantes dynamiquement (OFPP_FLOOD, core...) :
+# ty le considère comme Any au lieu de produire de faux positifs.
+replace-imports-with-any = ["pox.**"]
+
+[tool.vulture]
+paths = ["src", "tests"]
+# Appelés par POX (launch, _handle_*) ou lus par pytest (pytestmark).
+ignore_names = ["launch", "_handle_*", "pytestmark"]

@@ -1,0 +1,12 @@
+services:
+  mininet:
+    build: .
+    image: tp-devops-mininet
+    privileged: true          # Mininet crée des interfaces et des namespaces réseau
+    volumes:
+      - .:/workspace                   # le projet, dont votre learning switch
+      - /lib/modules:/lib/modules:ro   # module noyau openvswitch de l'hôte
+    ports:
+      - "6633"                # port OpenFlow de POX, publié sur un port libre de l'hôte
+    # Le conteneur reste démarré : POX attend les switchs créés par Mininet
+    command: uv run pox openflow.of_01 sdn_tp.l2_switch

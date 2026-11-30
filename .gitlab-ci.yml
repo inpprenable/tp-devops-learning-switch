@@ -1,0 +1,12 @@
+# Pipeline : les vérifications de make check, dans un conteneur neuf.
+# En local : make ci (gitlab-ci-local exécute ce fichier avec Docker).
+# Le pingall (make test-integration) n'y est pas : il demande Docker
+# en mode privilégié, il se lance sur la VM.
+
+check:
+  image: ghcr.io/astral-sh/uv:0.13.7-python3.13-trixie  # uv, Python, git, make
+  variables:
+    UV_LINK_MODE: copy
+  script:
+    - uv sync --frozen
+    - make check

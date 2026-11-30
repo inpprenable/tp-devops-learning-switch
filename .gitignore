@@ -1,0 +1,14 @@
+# Environnement virtuel (recréé par uv sync)
+.venv/
+
+# Python
+__pycache__/
+*.egg-info/
+dist/
+
+# Caches des outils
+.pytest_cache/
+.ruff_cache/
+
+# gitlab-ci-local (make ci)
+.gitlab-ci-local/
