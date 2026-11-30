@@ -47,7 +47,7 @@ convention = "google"
 testpaths = ["tests"]
 addopts = ["--strict-markers"]
 markers = [
-    "unit: tests sans Mininet (mocks)",
+    "unit: tests sans Mininet (tests de logique et du composant)",
     "integration: tests avec POX et Mininet dans Docker",
 ]
 

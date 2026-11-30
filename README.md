@@ -7,6 +7,7 @@ le composant POX (`src/sdn_tp/l2_switch.py`) est fourni.
 uv sync                 # environnement + dépendances (groupes dev et test)
 make check              # format, lint, types, tests unitaires
 make ci                 # la pipeline de .gitlab-ci.yml, en local (gitlab-ci-local)
+make ci-docker          # repli : make check dans un conteneur neuf
 make test-integration   # POX + Mininet dans Docker (pingall)
 uv run pox openflow.of_01 sdn_tp.l2_switch   # lancer le contrôleur
 ```
