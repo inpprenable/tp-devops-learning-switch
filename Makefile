@@ -28,7 +28,8 @@ ci:
 	gitlab-ci-local
 
 # Repli sans gitlab-ci-local : make check dans un conteneur neuf
-# (environnement virtuel hors du dossier monté, pour ne pas toucher .venv)
+# (environnement hors du dossier monté, fichiers créés à votre nom)
 ci-docker:
-	docker run --rm -v "$(CURDIR)":/src -w /src -e UV_PROJECT_ENVIRONMENT=/tmp/venv \
+	docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR)":/src -w /src \
+	  -e UV_PROJECT_ENVIRONMENT=/tmp/venv -e UV_CACHE_DIR=/tmp/uv-cache \
 	  ghcr.io/astral-sh/uv:0.13.7-python3.13-trixie sh -c "uv sync --frozen && make check"
