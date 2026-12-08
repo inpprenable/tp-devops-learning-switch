@@ -12,3 +12,7 @@ dist/
 
 # gitlab-ci-local (make ci)
 .gitlab-ci-local/
+
+# Secrets
+.env
+traces.jsonl

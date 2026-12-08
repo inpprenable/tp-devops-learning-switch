@@ -36,9 +36,7 @@ class LearningSwitch:
         src, dst = str(packet.src), str(packet.dst)
 
         learn(self.mac_table, src, event.port)
-        action, out_port = decide(
-            self.mac_table, dst, event.port, packet.dst.is_multicast
-        )
+        action, out_port = decide(self.mac_table, dst, event.port, packet.dst.is_multicast)
 
         if action is Action.FLOOD:
             msg = of.ofp_packet_out(data=event.ofp, in_port=event.port)

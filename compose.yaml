@@ -1,12 +1,50 @@
+# Test d'intégration : un réseau éclaté en conteneurs.
+#   pox     le contrôleur, avec le learning switch du projet
+#   switch  un bridge Open vSwitch, connecté à pox
+#   h1..h3  les clients, chacun relié à un port du switch par un câble
+#           virtuel (paire veth) : rien d'autre ne passe sur ce câble
+x-client: &client
+  image: tp-devops-mininet   # ping, ip, tcpdump
+  entrypoint: []
+  network_mode: none         # pas de réseau Docker : seulement le câble
+  pid: "service:switch"      # voit les processus du switch, donc son réseau
+  cap_add: [NET_ADMIN]       # créer le câble et en pousser un bout dans le switch
+  depends_on: [switch]
+  init: true
+
 services:
-  mininet:
+  pox:
     build: .
     image: tp-devops-mininet
-    privileged: true          # Mininet crée des interfaces et des namespaces réseau
+    entrypoint: []           # pas besoin d'Open vSwitch ici
     volumes:
-      - .:/workspace                   # le projet, dont votre learning switch
-      - /lib/modules:/lib/modules:ro   # module noyau openvswitch de l'hôte
+      - .:/workspace
     ports:
-      - "6633"                # port OpenFlow de POX, publié sur un port libre de l'hôte
-    # Le conteneur reste démarré : POX attend les switchs créés par Mininet
+      - "6633"               # pour savoir, depuis la VM, quand POX est prêt
     command: uv run pox openflow.of_01 sdn_tp.l2_switch
+
+  switch:
+    image: tp-devops-mininet
+    privileged: true         # Open vSwitch crée un bridge dans le noyau
+    entrypoint: []
+    init: false              # switch.sh est le processus 1 (voir les clients)
+    volumes:
+      - /lib/modules:/lib/modules:ro
+      - ./reseau:/reseau:ro
+    depends_on: [pox]
+    command: /reseau/switch.sh
+
+  # Chaque client crée son câble : eth0 chez lui, sN-ethN dans le switch
+  # (« netns 1 » : le réseau du processus 1, switch.sh)
+  h1:
+    <<: *client
+    command: /reseau/client.sh 1
+    volumes: [./reseau:/reseau:ro]
+  h2:
+    <<: *client
+    command: /reseau/client.sh 2
+    volumes: [./reseau:/reseau:ro]
+  h3:
+    <<: *client
+    command: /reseau/client.sh 3
+    volumes: [./reseau:/reseau:ro]

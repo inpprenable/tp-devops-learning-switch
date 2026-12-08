@@ -31,7 +31,7 @@ def learn(mac_table: dict[str, int], src: str, in_port: int) -> None:
         Avec une table vide, learn(table, '00:00:00:00:00:01', 1) donne
         la table {'00:00:00:00:00:01': 1}.
     """
-    raise NotImplementedError
+    mac_table[src] = in_port
 
 
 def decide(
@@ -65,4 +65,9 @@ def decide(
         (Action.FORWARD, 2), et decide(table, '00:00:00:00:00:03', 1, False)
         renvoie (Action.FLOOD, None).
     """
-    raise NotImplementedError
+    if multicast or dst not in mac_table:
+        return Action.FLOOD, None
+    out_port = mac_table[dst]
+    if out_port == in_port:
+        return Action.DROP, None
+    return Action.FORWARD, out_port

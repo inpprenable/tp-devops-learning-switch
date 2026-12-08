@@ -1,7 +1,7 @@
 [project]
 name = "sdn-tp"
 version = "0.1.0"
-description = "Learning switch POX (TP 2 DevOps & agents IA)"
+description = "Switch LLM et serveur MCP OpenFlow (TP 3 DevOps & agents IA)"
 readme = "README.md"
 authors = [
     { name = "Guilain Leduc", email = "guilain.leduc@uni.lu" }
@@ -10,6 +10,9 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "pox",
 ]
+
+[project.scripts]
+fake-controleur = "sdn_tp.fake_controleur:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
@@ -33,6 +36,9 @@ test = [
 [tool.uv]
 default-groups = ["dev", "test"]
 
+[tool.ruff]
+line-length = 100
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ANN", "D"]
 ignore = ["D100", "D104"]   # docstrings de module et de paquet
@@ -48,7 +54,8 @@ testpaths = ["tests"]
 addopts = ["--strict-markers"]
 markers = [
     "unit: tests sans Mininet (tests de logique et du composant)",
-    "integration: tests avec POX et Mininet dans Docker",
+    "integration: tests avec POX et un réseau de conteneurs Docker",
+    "eval: scénarios joués contre le vrai LLM (consomme du quota Groq)",
 ]
 
 [tool.ty.analysis]

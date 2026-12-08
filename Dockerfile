@@ -1,9 +1,10 @@
-# Image de test d'intégration : Mininet + Open vSwitch + uv
+# Image de test d'intégration : Open vSwitch, outils réseau, uv
+# (pox, switch et clients de compose.yaml)
 FROM ubuntu:24.04
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      mininet openvswitch-switch iproute2 iputils-ping net-tools ca-certificates git make \
+      mininet openvswitch-switch iproute2 iputils-ping net-tools tcpdump ca-certificates git make \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /bin/
