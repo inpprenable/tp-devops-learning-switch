@@ -44,6 +44,8 @@ réponse et attends que l'humain le fasse.
 
 ## Façon de travailler
 
+- TDD : pour chaque changement de comportement, écrire d'abord le test,
+  le lancer et montrer qu'il échoue, puis écrire le code qui le fait passer.
 - Une fonctionnalité = une suite de petits commits, chacun avec `make check`
   vert.
 - Messages de commit en français, à l'impératif : « Ajoute le filtrage IP ».
